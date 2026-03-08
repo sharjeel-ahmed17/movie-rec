@@ -16,8 +16,10 @@ COPY .env .env
 # Copy the application code
 COPY . .
 
-# Expose port 7860
-EXPOSE 7860
+# Expose port 8000
+ENV PORT=8000
+
+EXPOSE $PORT
 
 # Run the application
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port $PORT"]
